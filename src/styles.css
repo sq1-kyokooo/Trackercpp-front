@@ -1,0 +1,309 @@
+@import '@fontsource/squada-one/latin-400.css';
+@import '@fontsource/shippori-antique/400.css';
+
+/* Blue = better / win, red = worse / loss. Those two colors mean nothing else in the app. */
+:root {
+  color-scheme: light dark;
+  --color-page: light-dark(#eaeff1, #11161b);
+  --color-surface: light-dark(#ffffff, #1a2027);
+  --color-panel: var(--color-surface);
+  --panel-blur: none;
+  --color-surface-soft: light-dark(#f3f6f7, #222a32);
+  --color-line: light-dark(#d5dde1, #323c46);
+  --color-control-line: light-dark(#80909a, #6d7d8a);
+  --color-text: light-dark(#17222a, #ebf0f3);
+  --color-text-soft: light-dark(#53636d, #a3b1bb);
+  --color-better: light-dark(#257de0, #338ced);
+  --color-worse: light-dark(#dc3c3d, #eb6263);
+  --color-button: light-dark(#1b2730, #e4ebef);
+  --color-button-text: light-dark(#ffffff, #14191e);
+  --radius: 8px;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* The font of the app. The others that can be chosen are in App_Font/styles, with the same two values.
+   The Japanese font also covers Japanese names inside Spanish or English pages. The scale makes every
+   font take up about the same space: Squada One is narrow and small for its size. */
+:root,
+[data-font='classic'] {
+  --font-app: 'Squada One', 'Shippori Antique', sans-serif;
+  --font-scale: 1.1875;
+}
+:root:lang(ja),
+[data-font='classic']:lang(ja) {
+  --font-app: 'Shippori Antique', sans-serif;
+  --font-scale: 1;
+}
+:root {
+  font-size: calc(100% * var(--font-scale));
+}
+:root:lang(ja) body {
+  line-height: 1.6;
+  word-break: auto-phrase;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-app);
+  line-height: 1.4;
+  /* Every font is loaded in one weight: a fake bold would deform it. */
+  font-synthesis: none;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 2rem;
+}
+h2 {
+  font-size: 1.375rem;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--color-better);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+input,
+select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-control-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+input::placeholder {
+  color: var(--color-text-soft);
+  opacity: 1;
+}
+select {
+  max-width: 100%;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--color-button);
+  border-radius: var(--radius);
+  background: var(--color-button);
+  color: var(--color-button-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  opacity: 0.88;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.button-quiet {
+  border-color: var(--color-control-line);
+  background: transparent;
+  color: var(--color-text);
+}
+.button-quiet:hover {
+  background: var(--color-surface-soft);
+  opacity: 1;
+}
+
+.panel {
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--color-panel);
+  backdrop-filter: var(--panel-blur);
+}
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.text-soft {
+  color: var(--color-text-soft);
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.625rem;
+  }
+  .panel {
+    padding: 16px;
+  }
+}
+
+/* Surfaces take the hue of the background. The lightness comes from the theme and the amount of color
+   is limited, so texts and charts stay readable over any background. */
+:root[data-tint='visible'] {
+  --color-surface: light-dark(
+    oklch(from var(--background-tint) 0.965 min(c, 0.03) h),
+    oklch(from var(--background-tint) 0.26 min(c, 0.055) h)
+  );
+  --color-surface-soft: light-dark(
+    oklch(from var(--background-tint) 0.935 min(c, 0.04) h),
+    oklch(from var(--background-tint) 0.31 min(c, 0.06) h)
+  );
+  --color-line: light-dark(
+    oklch(from var(--background-tint) 0.86 min(c, 0.05) h),
+    oklch(from var(--background-tint) 0.4 min(c, 0.06) h)
+  );
+  --color-control-line: light-dark(#6b7b85, #7d8d9a);
+  --color-text-soft: light-dark(#45545e, #b0bdc6);
+}
+
+/* With a background image or color, panels let a little of it through, and the texts that were
+   directly on the page (class on-background) get a panel of their own. */
+:root[data-background='visible'] {
+  --color-panel: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  --panel-blur: blur(14px);
+}
+:root[data-background='visible'] .on-background {
+  justify-self: start;
+  max-width: 100%;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--color-panel);
+  backdrop-filter: var(--panel-blur);
+}
+:root[data-background='visible'] .filter-row.on-background,
+:root[data-background='visible'] .control-row.on-background {
+  justify-self: stretch;
+}
+
+/* Heading over champion art. Always dark, in both themes, so the text stays readable. */
+.art-banner {
+  color-scheme: dark;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #10171d;
+  color: #f2f6f8;
+}
+.art-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 0% 110%, var(--banner-tint, transparent), transparent 55%);
+  pointer-events: none;
+}
+.art-banner.win {
+  --banner-tint: rgb(37 125 224 / 0.5);
+}
+.art-banner.loss {
+  --banner-tint: rgb(220 60 61 / 0.42);
+}
+.art-banner-text {
+  position: relative;
+  z-index: 2;
+  padding: 40px;
+}
+@media (max-width: 600px) {
+  .art-banner-text {
+    padding: 24px 16px;
+  }
+}
+
+/* The player's own frame (Panel_Frame) over every panel. border-image keeps the corners' shape and
+   stretches only the sides; sizes are CSS pixels, so browser zoom scales it with the panel. */
+:root[data-panel-frame='visible'] {
+  --frame-unit: min(var(--frame-size), 14vw);
+}
+:root[data-panel-frame='visible'] :is(.panel, .art-banner, .match-list) {
+  position: relative;
+  border-radius: calc(var(--frame-radius) * var(--frame-unit));
+}
+:root[data-panel-frame='visible'] :is(.panel, .art-banner, .match-list)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid transparent;
+  border-image-source: var(--frame-image);
+  border-image-slice: var(--frame-slice);
+  border-image-width: calc(var(--frame-top) * var(--frame-unit))
+    calc(var(--frame-right) * var(--frame-unit)) calc(var(--frame-bottom) * var(--frame-unit))
+    calc(var(--frame-left) * var(--frame-unit));
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+/* Content starts below the corners and beside the sides, so ornaments never cover it. */
+:root[data-panel-frame='visible'] :is(.panel, .art-banner-text) {
+  padding: max(24px, var(--frame-top) * var(--frame-unit) + 4px)
+    calc(var(--frame-edge-right) * var(--frame-unit) + 20px)
+    max(24px, var(--frame-bottom) * var(--frame-unit) + 4px)
+    calc(var(--frame-edge-left) * var(--frame-unit) + 20px);
+}
+:root[data-panel-frame='visible'] .match-list {
+  padding: calc(var(--frame-top) * var(--frame-unit))
+    calc(var(--frame-edge-right) * var(--frame-unit)) calc(var(--frame-bottom) * var(--frame-unit))
+    calc(var(--frame-edge-left) * var(--frame-unit));
+}
+
+/* Moving between screens: the page fades and a champion portrait flies to its new place. */
+::view-transition-group(*) {
+  animation-duration: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,0 +1,41 @@
+/* The circle cuts everything inside it, and the image fills it from edge to edge. */
+:host {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--portrait-size, 48px);
+  height: var(--portrait-size, 48px);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-surface-soft);
+}
+/* Riot draws a dark square frame inside each image: 10 of its 128 pixels on every side.
+   Enlarging it 1.2 times leaves that frame outside the circle. */
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);
+}
+/* The ring is drawn over the image, so there is no gap between them. */
+:host(.win)::after,
+:host(.loss)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--color-better);
+  border-radius: 50%;
+}
+:host(.loss)::after {
+  border-color: var(--color-worse);
+}
+span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-soft);
+  font-size: 1.25rem;
+  line-height: 1;
+}

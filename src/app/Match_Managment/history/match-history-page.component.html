@@ -1,0 +1,69 @@
+@let oTexts = svLanguage.cpTexts();
+<div class="page">
+  <h1 class="on-background">{{ oTexts.pageTitles.matches }}</h1>
+  <div class="action-row on-background">
+    <app-update-matches-button />
+    @if (svMatches.cpActivePlayerMatches().length > 0) {
+      <app-export-matches-button />
+    }
+  </div>
+
+  @if (svMatches.cpActivePlayerMatches().length === 0) {
+    <section class="panel">
+      <p>{{ oTexts.history.noMatches }}</p>
+    </section>
+  } @else {
+    <div class="filter-row on-background">
+      <app-match-filter-bar />
+      <p class="summary">
+        {{
+          oTexts.history.describeRecord(cpRecord().wins, cpRecord().losses, cpRecord().winPercent)
+        }}
+      </p>
+    </div>
+    <ul class="match-list">
+      @for (oMatch of cpVisibleMatches(); track oMatch.matchId) {
+        <li [style.--row-order]="$index % 20">
+          <a [routerLink]="['/matches', oMatch.matchId]" [class]="getResultRing(oMatch)">
+            <app-champion-portrait
+              [championName]="oMatch.championName"
+              [ring]="getResultRing(oMatch)"
+              [style.view-transition-name]="'portrait-' + oMatch.matchId"
+            />
+            <span class="result">{{ svLabels.describeResult(oMatch) }}</span>
+            <span class="champion">
+              <strong>{{ svLabels.getChampionName(oMatch) }}</strong>
+              <span class="text-soft">{{ svLabels.getPositionName(oMatch.teamPosition) }}</span>
+            </span>
+            <span class="score">
+              <strong>{{ oMatch.kills }} / {{ oMatch.deaths }} / {{ oMatch.assists }}</strong>
+              <span class="text-soft">KDA</span>
+            </span>
+            <span class="score">
+              <strong>{{ formatCreepScorePerMinute(oMatch) }}</strong>
+              <span class="text-soft">{{ oTexts.history.creepScorePerMinute }}</span>
+            </span>
+            <span class="context">
+              <span>{{
+                svLabels.joinDetails([
+                  svLabels.getQueueName(oMatch.queueId),
+                  formatMatchDuration(oMatch.durationSeconds),
+                ])
+              }}</span>
+              <span class="text-soft">{{ svLabels.formatDate(oMatch.startedAtMs) }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+    @if (cpHiddenCount() > 0) {
+      <button
+        type="button"
+        class="button button-quiet show-more on-background"
+        (click)="showMoreMatches()"
+      >
+        {{ oTexts.history.showMore(cpHiddenCount()) }}
+      </button>
+    }
+  }
+</div>

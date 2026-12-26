@@ -1,0 +1,151 @@
+:host {
+  display: block;
+  margin-top: 12px;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.2fr) 64px 64px minmax(160px, 3fr) 104px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+button.row {
+  cursor: pointer;
+}
+button.row:hover,
+button.row[aria-pressed='true'] {
+  background: var(--color-surface-soft);
+}
+.header {
+  min-height: 36px;
+}
+.name {
+}
+button[aria-pressed='true'] .name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.number {
+  text-align: right;
+}
+.now {
+}
+.direction {
+  display: flex;
+  justify-content: space-between;
+}
+.track {
+  position: relative;
+  align-self: stretch;
+}
+.track::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: var(--color-control-line);
+}
+.usual-zone {
+  position: absolute;
+  inset: 8px auto 8px 50%;
+  border-radius: 4px;
+  background: var(--color-line);
+  transform: translateX(-50%);
+}
+.usual-sample {
+  display: inline-block;
+  width: 20px;
+  height: 12px;
+  margin-right: 4px;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+.bar {
+  position: absolute;
+  top: calc(50% - 9px);
+  right: 50%;
+  height: 18px;
+  border-radius: 4px 0 0 4px;
+  background: var(--color-control-line);
+}
+.bar.grows-right {
+  right: auto;
+  left: 50%;
+  border-radius: 0 4px 4px 0;
+}
+.bar.better {
+  background: var(--color-better);
+}
+.bar.worse {
+  background: var(--color-worse);
+}
+.change {
+  display: grid;
+  line-height: 1.25;
+  text-align: right;
+}
+.hint {
+  margin-top: 12px;
+  padding: 0 12px;
+}
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 54px 54px 84px;
+    gap: 4px 8px;
+    padding: 10px 8px;
+  }
+  .header .direction {
+    display: none;
+  }
+  .track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 30px;
+  }
+  .hint {
+    padding: 0 8px;
+  }
+}
+/* On the narrowest phones, the name of the metric takes its own line. */
+@media (max-width: 380px) {
+  .row {
+    grid-template-columns: 54px 54px minmax(0, 1fr);
+  }
+  .name {
+    grid-column: 1 / -1;
+  }
+  .header > :first-child {
+    display: none;
+  }
+  .track {
+    grid-row: 3;
+  }
+}
+
+button.row {
+  transition: background 160ms;
+}
+.bar {
+  transform-origin: right;
+  transition:
+    width 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 300ms;
+  animation: bar-grows 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(200ms + var(--row-order) * 70ms);
+}
+.bar.grows-right {
+  transform-origin: left;
+}
+@keyframes bar-grows {
+  from {
+    transform: scaleX(0);
+  }
+}

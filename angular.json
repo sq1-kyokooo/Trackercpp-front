@@ -1,0 +1,103 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "lol-tracker-frontend": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css",
+              {
+                "input": "src/app/App_Font/styles/fantasy.css",
+                "bundleName": "font-fantasy",
+                "inject": false
+              },
+              {
+                "input": "src/app/App_Font/styles/tech.css",
+                "bundleName": "font-tech",
+                "inject": false
+              },
+              {
+                "input": "src/app/App_Font/styles/rounded.css",
+                "bundleName": "font-rounded",
+                "inject": false
+              },
+              {
+                "input": "src/app/App_Font/styles/pixel.css",
+                "bundleName": "font-pixel",
+                "inject": false
+              },
+              {
+                "input": "src/app/App_Font/styles/manga.css",
+                "bundleName": "font-manga",
+                "inject": false
+              }
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "lol-tracker-frontend:build:production"
+            },
+            "development": {
+              "buildTarget": "lol-tracker-frontend:build:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "proxy.conf.json",
+            "host": "127.0.0.1"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
+  }
+}

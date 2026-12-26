@@ -1,0 +1,11 @@
+@import '@fontsource/marcellus/400.css';
+@import '@fontsource/zen-antique/400.css';
+
+[data-font='fantasy'] {
+  --font-app: 'Marcellus', 'Zen Antique', sans-serif;
+  --font-scale: 1;
+}
+[data-font='fantasy']:lang(ja) {
+  --font-app: 'Zen Antique', sans-serif;
+  --font-scale: 1;
+}

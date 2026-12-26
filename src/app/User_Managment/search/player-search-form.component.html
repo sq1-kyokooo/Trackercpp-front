@@ -1,0 +1,22 @@
+@let oTexts = svLanguage.cpTexts();
+<form (submit)="searchAndSavePlayer($event, elRiotId.value)">
+  <label class="field" for="riot-id">{{ oTexts.playerSearch.riotId }}</label>
+  <div class="search-row">
+    <input
+      #elRiotId
+      id="riot-id"
+      name="riotId"
+      type="text"
+      [placeholder]="oTexts.playerSearch.placeholder"
+      autocomplete="off"
+      spellcheck="false"
+      aria-describedby="riot-id-error"
+      [attr.aria-invalid]="sgErrorMessage() !== null"
+    />
+    <button type="submit" class="button" [disabled]="sgIsSearching()">
+      {{ sgIsSearching() ? oTexts.playerSearch.searching : oTexts.playerSearch.search }}
+    </button>
+  </div>
+  <p id="riot-id-error" class="error-message" role="alert">{{ cpVisibleError()?.(oTexts) }}</p>
+  <app-renew-key-link [message]="cpVisibleError()" />
+</form>

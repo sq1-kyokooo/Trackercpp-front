@@ -1,0 +1,11 @@
+@import '@fontsource/bangers/400.css';
+@import '@fontsource/reggae-one/400.css';
+
+[data-font='manga'] {
+  --font-app: 'Bangers', 'Reggae One', sans-serif;
+  --font-scale: 1.12;
+}
+[data-font='manga']:lang(ja) {
+  --font-app: 'Reggae One', sans-serif;
+  --font-scale: 0.96;
+}

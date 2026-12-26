@@ -1,0 +1,100 @@
+@let oTexts = svLanguage.cpTexts();
+<div class="page">
+  <h1 class="on-background">{{ oTexts.pageTitles.settings }}</h1>
+  @if (isApiKeyOffered) {
+    <section class="panel" aria-labelledby="api-key-title">
+      <app-riot-api-key-form />
+    </section>
+  }
+
+  <section class="panel settings-list">
+    <label class="field">
+      {{ oTexts.settings.theme }}
+      <select (change)="changeTheme($event)">
+        @for (oOption of aThemeOptions; track oOption.value) {
+          <option [value]="oOption.value" [selected]="oOption.value === sgSettings().colorTheme">
+            {{ oTexts.settings[oOption.labelKey] }}
+          </option>
+        }
+      </select>
+    </label>
+    @if (isRegionOffered) {
+      <label class="field">
+        {{ oTexts.settings.region }}
+        <select aria-describedby="region-help" (change)="changeRegion($event)">
+          @for (tRegion of aRegionClusters; track tRegion) {
+            <option [value]="tRegion" [selected]="tRegion === sgSettings().regionCluster">
+              {{ oTexts.settings.regionNames[tRegion] }}
+            </option>
+          }
+        </select>
+      </label>
+    }
+    @for (oSetting of aNumericSettings; track oSetting.name) {
+      <label class="field">
+        {{ oTexts.settings[oSetting.name] }}
+        <select (change)="changeNumericSetting(oSetting.name, $event)">
+          @for (nOption of oSetting.options; track nOption) {
+            <option [value]="nOption" [selected]="nOption === sgSettings()[oSetting.name]">
+              {{ nOption }}
+            </option>
+          }
+        </select>
+      </label>
+    }
+    @if (isRegionOffered) {
+      <p class="text-soft" id="region-help">
+        {{ oTexts.settings.regionHelp }}
+      </p>
+    }
+    <p class="text-soft">
+      {{ oTexts.settings.comparisonHelp }}
+    </p>
+  </section>
+
+  <section class="panel update-interval">
+    <label class="field">
+      {{ oTexts.settings.updateInterval }}
+      <!-- Steps of the shortest interval, so the arrows can also go back to 0. -->
+      <input
+        type="number"
+        min="0"
+        [max]="nLongestInterval"
+        [step]="nShortestInterval"
+        [value]="sgSettings().updateIntervalSeconds"
+        aria-describedby="update-interval-help"
+        (change)="changeUpdateInterval($event)"
+      />
+    </label>
+    <p class="text-soft" id="update-interval-help">
+      {{ oTexts.settings.updateIntervalHelp(nShortestInterval, nLongestInterval) }}
+    </p>
+  </section>
+
+  <section class="panel" aria-labelledby="font-title">
+    <app-font-picker />
+  </section>
+
+  <section class="panel" aria-labelledby="background-title">
+    <app-background-picker />
+  </section>
+
+  <section class="panel" aria-labelledby="panel-frame-title">
+    <app-panel-frame-picker />
+  </section>
+
+  <section class="panel data-actions" aria-labelledby="data-title">
+    <h2 id="data-title">{{ oTexts.settings.browserData }}</h2>
+    <p>{{ oTexts.settings.browserDataHelp }}</p>
+    <div class="action-row">
+      <button type="button" class="button button-quiet" (click)="svSampleData.loadSamplePlayer()">
+        {{ oTexts.settings.loadSampleData }}
+      </button>
+      <app-confirm-button
+        [label]="oTexts.settings.deleteEverything"
+        [confirmLabel]="oTexts.settings.confirmDeleteEverything"
+        (confirmed)="deleteEverythingAndRestart()"
+      />
+    </div>
+  </section>
+</div>

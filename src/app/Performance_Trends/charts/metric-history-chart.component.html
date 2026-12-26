@@ -1,0 +1,161 @@
+@let oTexts = svLanguage.cpTexts();
+<div class="legend text-soft">
+  <span><i class="dot win"></i>{{ oTexts.common.win }}</span>
+  <span><i class="dot loss"></i>{{ oTexts.common.loss }}</span>
+  <span><i class="line"></i>{{ oTexts.charts.describeRollingAverage(cpRollingCount()) }}</span>
+  <span><i class="dash"></i>{{ cpBaselineText() }}</span>
+  <span><i class="range"></i>{{ oTexts.charts.middleHalf }}</span>
+</div>
+
+<div #elChartFrame class="chart-frame">
+  <svg
+    [attr.width]="sgWidth()"
+    [attr.height]="nHeight"
+    role="img"
+    [class.is-drawn]="sgIsLineDrawn()"
+    tabindex="0"
+    [attr.aria-label]="
+      oTexts.charts.describeForScreenReader(svLabels.getMetricName(sgTrend().metric))
+    "
+    (pointermove)="pointAtNearestMatch($event)"
+    (pointerdown)="pointAtNearestMatch($event)"
+    (pointerleave)="sgPointedIndex.set(null)"
+    (blur)="sgPointedIndex.set(null)"
+    (keydown)="movePointedMatchWithKeyboard($event)"
+  >
+    <rect
+      class="recent-area"
+      [attr.x]="cpRecentStartX()"
+      [attr.y]="oMargin.top - 24"
+      [attr.width]="sgWidth() - oMargin.right - cpRecentStartX()"
+      [attr.height]="nPlotBottom - oMargin.top + 24"
+    />
+    <text
+      class="soft-text"
+      text-anchor="end"
+      [attr.x]="sgWidth() - oMargin.right - 8"
+      [attr.y]="oMargin.top - 8"
+    >
+      {{ oTexts.charts.recent }}
+    </text>
+
+    @for (oTick of cpAxisTicks(); track oTick.y) {
+      <line
+        class="grid-line"
+        [attr.x1]="oMargin.left"
+        [attr.x2]="sgWidth() - oMargin.right"
+        [attr.y1]="oTick.y"
+        [attr.y2]="oTick.y"
+      />
+      <text class="soft-text" text-anchor="end" [attr.x]="oMargin.left - 8" [attr.y]="oTick.y + 4">
+        {{ oTick.text }}
+      </text>
+    }
+    <text class="soft-text" [attr.x]="oMargin.left" [attr.y]="nHeight - 10">
+      {{ cpPoints()[0].dateText }}
+    </text>
+    <text
+      class="soft-text"
+      text-anchor="end"
+      [attr.x]="sgWidth() - oMargin.right"
+      [attr.y]="nHeight - 10"
+    >
+      {{ cpPoints()[cpPoints().length - 1].dateText }}
+    </text>
+
+    <rect
+      class="middle-half"
+      [attr.x]="cpBaselineStartX()"
+      [attr.y]="cpMiddleHalf().y"
+      [attr.width]="sgWidth() - oMargin.right - cpBaselineStartX()"
+      [attr.height]="cpMiddleHalf().height"
+    />
+    <line
+      class="baseline"
+      [attr.x1]="cpBaselineStartX()"
+      [attr.x2]="sgWidth() - oMargin.right"
+      [attr.y1]="cpBaselineY()"
+      [attr.y2]="cpBaselineY()"
+    />
+    @if (cpPointedMatch(); as oPointed) {
+      <line
+        class="crosshair"
+        [attr.x1]="oPointed.x"
+        [attr.x2]="oPointed.x"
+        [attr.y1]="oMargin.top"
+        [attr.y2]="nPlotBottom"
+      />
+    }
+    @for (oPoint of cpPoints(); track oPoint.matchId) {
+      <circle
+        class="point-ring"
+        [attr.r]="cpDotRadius() + 2"
+        [style.--point-order]="$index / $count"
+        [attr.cx]="oPoint.x"
+        [attr.cy]="oPoint.y"
+      />
+      <circle
+        class="point"
+        [style.--point-order]="$index / $count"
+        [class.win]="oPoint.isWin"
+        [attr.r]="oPoint.matchId === cpPointedMatch()?.matchId ? 6 : cpDotRadius()"
+        [attr.cx]="oPoint.x"
+        [attr.cy]="oPoint.y"
+      />
+    }
+    <path
+      class="average-line"
+      pathLength="1"
+      [attr.d]="cpLinePath()"
+      (animationend)="sgIsLineDrawn.set(true)"
+    />
+  </svg>
+
+  @if (cpPointedMatch(); as oPointed) {
+    <div class="tooltip" role="status" [style.left.px]="cpTooltipLeft()">
+      <app-champion-portrait
+        [championName]="oPointed.championId"
+        [ring]="oPointed.isWin ? 'win' : 'loss'"
+      />
+      <div>
+        <strong>{{ oPointed.valueText }}</strong>
+        <span>{{ oPointed.resultWithChampion }}</span>
+        @if (oPointed.rollingText) {
+          <span
+            >{{ oTexts.charts.describeRollingAverage(cpRollingCount()) }}:
+            {{ oPointed.rollingText }}</span
+          >
+        }
+        <span class="text-soft">{{ oPointed.dateText }}</span>
+      </div>
+    </div>
+  }
+</div>
+
+<details>
+  <summary>{{ oTexts.charts.showAsTable }}</summary>
+  <div class="table-frame">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ oTexts.charts.date }}</th>
+          <th scope="col">{{ oTexts.charts.result }}</th>
+          <th scope="col">{{ oTexts.charts.champion }}</th>
+          <th scope="col">{{ svLabels.getMetricName(sgTrend().metric) }}</th>
+          <th scope="col">{{ oTexts.charts.describeRollingAverage(cpRollingCount()) }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (oPoint of cpPoints(); track oPoint.matchId) {
+          <tr>
+            <td>{{ oPoint.dateText }}</td>
+            <td>{{ oPoint.resultText }}</td>
+            <td>{{ oPoint.championName }}</td>
+            <td>{{ oPoint.valueText }}</td>
+            <td>{{ oPoint.rollingText ?? '-' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</details>

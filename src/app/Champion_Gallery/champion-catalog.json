@@ -1,0 +1,1386 @@
+[
+  {
+    "id": "Aatrox",
+    "names": {
+      "es": "Aatrox",
+      "en": "Aatrox",
+      "ja": "エイトロックス"
+    }
+  },
+  {
+    "id": "Ahri",
+    "names": {
+      "es": "Ahri",
+      "en": "Ahri",
+      "ja": "アーリ"
+    }
+  },
+  {
+    "id": "Akali",
+    "names": {
+      "es": "Akali",
+      "en": "Akali",
+      "ja": "アカリ"
+    }
+  },
+  {
+    "id": "Akshan",
+    "names": {
+      "es": "Akshan",
+      "en": "Akshan",
+      "ja": "アクシャン"
+    }
+  },
+  {
+    "id": "Alistar",
+    "names": {
+      "es": "Alistar",
+      "en": "Alistar",
+      "ja": "アリスター"
+    }
+  },
+  {
+    "id": "Ambessa",
+    "names": {
+      "es": "Ambessa",
+      "en": "Ambessa",
+      "ja": "アンベッサ"
+    }
+  },
+  {
+    "id": "Amumu",
+    "names": {
+      "es": "Amumu",
+      "en": "Amumu",
+      "ja": "アムム"
+    }
+  },
+  {
+    "id": "Anivia",
+    "names": {
+      "es": "Anivia",
+      "en": "Anivia",
+      "ja": "アニビア"
+    }
+  },
+  {
+    "id": "Annie",
+    "names": {
+      "es": "Annie",
+      "en": "Annie",
+      "ja": "アニー"
+    }
+  },
+  {
+    "id": "Aphelios",
+    "names": {
+      "es": "Aphelios",
+      "en": "Aphelios",
+      "ja": "アフェリオス"
+    }
+  },
+  {
+    "id": "Ashe",
+    "names": {
+      "es": "Ashe",
+      "en": "Ashe",
+      "ja": "アッシュ"
+    }
+  },
+  {
+    "id": "AurelionSol",
+    "names": {
+      "es": "Aurelion Sol",
+      "en": "Aurelion Sol",
+      "ja": "オレリオン・ソル"
+    }
+  },
+  {
+    "id": "Aurora",
+    "names": {
+      "es": "Aurora",
+      "en": "Aurora",
+      "ja": "オーロラ"
+    }
+  },
+  {
+    "id": "Azir",
+    "names": {
+      "es": "Azir",
+      "en": "Azir",
+      "ja": "アジール"
+    }
+  },
+  {
+    "id": "Bard",
+    "names": {
+      "es": "Bardo",
+      "en": "Bard",
+      "ja": "バード"
+    }
+  },
+  {
+    "id": "Belveth",
+    "names": {
+      "es": "Bel'Veth",
+      "en": "Bel'Veth",
+      "ja": "ベル＝ヴェス"
+    }
+  },
+  {
+    "id": "Blitzcrank",
+    "names": {
+      "es": "Blitzcrank",
+      "en": "Blitzcrank",
+      "ja": "ブリッツクランク"
+    }
+  },
+  {
+    "id": "Brand",
+    "names": {
+      "es": "Brand",
+      "en": "Brand",
+      "ja": "ブランド"
+    }
+  },
+  {
+    "id": "Braum",
+    "names": {
+      "es": "Braum",
+      "en": "Braum",
+      "ja": "ブラウム"
+    }
+  },
+  {
+    "id": "Briar",
+    "names": {
+      "es": "Briar",
+      "en": "Briar",
+      "ja": "ブライアー"
+    }
+  },
+  {
+    "id": "Caitlyn",
+    "names": {
+      "es": "Caitlyn",
+      "en": "Caitlyn",
+      "ja": "ケイトリン"
+    }
+  },
+  {
+    "id": "Camille",
+    "names": {
+      "es": "Camille",
+      "en": "Camille",
+      "ja": "カミール"
+    }
+  },
+  {
+    "id": "Cassiopeia",
+    "names": {
+      "es": "Cassiopeia",
+      "en": "Cassiopeia",
+      "ja": "カシオペア"
+    }
+  },
+  {
+    "id": "Chogath",
+    "names": {
+      "es": "Cho'Gath",
+      "en": "Cho'Gath",
+      "ja": "チョ＝ガス"
+    }
+  },
+  {
+    "id": "Corki",
+    "names": {
+      "es": "Corki",
+      "en": "Corki",
+      "ja": "コーキ"
+    }
+  },
+  {
+    "id": "Darius",
+    "names": {
+      "es": "Darius",
+      "en": "Darius",
+      "ja": "ダリウス"
+    }
+  },
+  {
+    "id": "Diana",
+    "names": {
+      "es": "Diana",
+      "en": "Diana",
+      "ja": "ダイアナ"
+    }
+  },
+  {
+    "id": "Draven",
+    "names": {
+      "es": "Draven",
+      "en": "Draven",
+      "ja": "ドレイヴン"
+    }
+  },
+  {
+    "id": "DrMundo",
+    "names": {
+      "es": "Dr. Mundo",
+      "en": "Dr. Mundo",
+      "ja": "ドクター・ムンド"
+    }
+  },
+  {
+    "id": "Ekko",
+    "names": {
+      "es": "Ekko",
+      "en": "Ekko",
+      "ja": "エコー"
+    }
+  },
+  {
+    "id": "Elise",
+    "names": {
+      "es": "Elise",
+      "en": "Elise",
+      "ja": "エリス"
+    }
+  },
+  {
+    "id": "Evelynn",
+    "names": {
+      "es": "Evelynn",
+      "en": "Evelynn",
+      "ja": "イブリン"
+    }
+  },
+  {
+    "id": "Ezreal",
+    "names": {
+      "es": "Ezreal",
+      "en": "Ezreal",
+      "ja": "エズリアル"
+    }
+  },
+  {
+    "id": "Fiddlesticks",
+    "names": {
+      "es": "Fiddlesticks",
+      "en": "Fiddlesticks",
+      "ja": "フィドルスティックス"
+    }
+  },
+  {
+    "id": "Fiora",
+    "names": {
+      "es": "Fiora",
+      "en": "Fiora",
+      "ja": "フィオラ"
+    }
+  },
+  {
+    "id": "Fizz",
+    "names": {
+      "es": "Fizz",
+      "en": "Fizz",
+      "ja": "フィズ"
+    }
+  },
+  {
+    "id": "Galio",
+    "names": {
+      "es": "Galio",
+      "en": "Galio",
+      "ja": "ガリオ"
+    }
+  },
+  {
+    "id": "Gangplank",
+    "names": {
+      "es": "Gangplank",
+      "en": "Gangplank",
+      "ja": "ガングプランク"
+    }
+  },
+  {
+    "id": "Garen",
+    "names": {
+      "es": "Garen",
+      "en": "Garen",
+      "ja": "ガレン"
+    }
+  },
+  {
+    "id": "Gnar",
+    "names": {
+      "es": "Gnar",
+      "en": "Gnar",
+      "ja": "ナー"
+    }
+  },
+  {
+    "id": "Gragas",
+    "names": {
+      "es": "Gragas",
+      "en": "Gragas",
+      "ja": "グラガス"
+    }
+  },
+  {
+    "id": "Graves",
+    "names": {
+      "es": "Graves",
+      "en": "Graves",
+      "ja": "グレイブス"
+    }
+  },
+  {
+    "id": "Gwen",
+    "names": {
+      "es": "Gwen",
+      "en": "Gwen",
+      "ja": "グウェン"
+    }
+  },
+  {
+    "id": "Hecarim",
+    "names": {
+      "es": "Hecarim",
+      "en": "Hecarim",
+      "ja": "ヘカリム"
+    }
+  },
+  {
+    "id": "Heimerdinger",
+    "names": {
+      "es": "Heimerdinger",
+      "en": "Heimerdinger",
+      "ja": "ハイマーディンガー"
+    }
+  },
+  {
+    "id": "Hwei",
+    "names": {
+      "es": "Hwei",
+      "en": "Hwei",
+      "ja": "フェイ"
+    }
+  },
+  {
+    "id": "Illaoi",
+    "names": {
+      "es": "Illaoi",
+      "en": "Illaoi",
+      "ja": "イラオイ"
+    }
+  },
+  {
+    "id": "Irelia",
+    "names": {
+      "es": "Irelia",
+      "en": "Irelia",
+      "ja": "イレリア"
+    }
+  },
+  {
+    "id": "Ivern",
+    "names": {
+      "es": "Ivern",
+      "en": "Ivern",
+      "ja": "アイバーン"
+    }
+  },
+  {
+    "id": "Janna",
+    "names": {
+      "es": "Janna",
+      "en": "Janna",
+      "ja": "ジャンナ"
+    }
+  },
+  {
+    "id": "JarvanIV",
+    "names": {
+      "es": "Jarvan IV",
+      "en": "Jarvan IV",
+      "ja": "ジャーヴァンⅣ"
+    }
+  },
+  {
+    "id": "Jax",
+    "names": {
+      "es": "Jax",
+      "en": "Jax",
+      "ja": "ジャックス"
+    }
+  },
+  {
+    "id": "Jayce",
+    "names": {
+      "es": "Jayce",
+      "en": "Jayce",
+      "ja": "ジェイス"
+    }
+  },
+  {
+    "id": "Jhin",
+    "names": {
+      "es": "Jhin",
+      "en": "Jhin",
+      "ja": "ジン"
+    }
+  },
+  {
+    "id": "Jinx",
+    "names": {
+      "es": "Jinx",
+      "en": "Jinx",
+      "ja": "ジンクス"
+    }
+  },
+  {
+    "id": "Kaisa",
+    "names": {
+      "es": "Kai'Sa",
+      "en": "Kai'Sa",
+      "ja": "カイ＝サ"
+    }
+  },
+  {
+    "id": "Kalista",
+    "names": {
+      "es": "Kalista",
+      "en": "Kalista",
+      "ja": "カリスタ"
+    }
+  },
+  {
+    "id": "Karma",
+    "names": {
+      "es": "Karma",
+      "en": "Karma",
+      "ja": "カルマ"
+    }
+  },
+  {
+    "id": "Karthus",
+    "names": {
+      "es": "Karthus",
+      "en": "Karthus",
+      "ja": "カーサス"
+    }
+  },
+  {
+    "id": "Kassadin",
+    "names": {
+      "es": "Kassadin",
+      "en": "Kassadin",
+      "ja": "カサディン"
+    }
+  },
+  {
+    "id": "Katarina",
+    "names": {
+      "es": "Katarina",
+      "en": "Katarina",
+      "ja": "カタリナ"
+    }
+  },
+  {
+    "id": "Kayle",
+    "names": {
+      "es": "Kayle",
+      "en": "Kayle",
+      "ja": "ケイル"
+    }
+  },
+  {
+    "id": "Kayn",
+    "names": {
+      "es": "Kayn",
+      "en": "Kayn",
+      "ja": "ケイン"
+    }
+  },
+  {
+    "id": "Kennen",
+    "names": {
+      "es": "Kennen",
+      "en": "Kennen",
+      "ja": "ケネン"
+    }
+  },
+  {
+    "id": "Khazix",
+    "names": {
+      "es": "Kha'Zix",
+      "en": "Kha'Zix",
+      "ja": "カ＝ジックス"
+    }
+  },
+  {
+    "id": "Kindred",
+    "names": {
+      "es": "Kindred",
+      "en": "Kindred",
+      "ja": "キンドレッド"
+    }
+  },
+  {
+    "id": "Kled",
+    "names": {
+      "es": "Kled",
+      "en": "Kled",
+      "ja": "クレッド"
+    }
+  },
+  {
+    "id": "KogMaw",
+    "names": {
+      "es": "Kog'Maw",
+      "en": "Kog'Maw",
+      "ja": "コグ＝マウ"
+    }
+  },
+  {
+    "id": "KSante",
+    "names": {
+      "es": "K'Sante",
+      "en": "K'Sante",
+      "ja": "カ・サンテ"
+    }
+  },
+  {
+    "id": "Leblanc",
+    "names": {
+      "es": "LeBlanc",
+      "en": "LeBlanc",
+      "ja": "ルブラン"
+    }
+  },
+  {
+    "id": "LeeSin",
+    "names": {
+      "es": "Lee Sin",
+      "en": "Lee Sin",
+      "ja": "リー・シン"
+    }
+  },
+  {
+    "id": "Leona",
+    "names": {
+      "es": "Leona",
+      "en": "Leona",
+      "ja": "レオナ"
+    }
+  },
+  {
+    "id": "Lillia",
+    "names": {
+      "es": "Lillia",
+      "en": "Lillia",
+      "ja": "リリア"
+    }
+  },
+  {
+    "id": "Lissandra",
+    "names": {
+      "es": "Lissandra",
+      "en": "Lissandra",
+      "ja": "リサンドラ"
+    }
+  },
+  {
+    "id": "Locke",
+    "names": {
+      "es": "Locke",
+      "en": "Locke",
+      "ja": "ロック"
+    }
+  },
+  {
+    "id": "Lucian",
+    "names": {
+      "es": "Lucian",
+      "en": "Lucian",
+      "ja": "ルシアン"
+    }
+  },
+  {
+    "id": "Lulu",
+    "names": {
+      "es": "Lulu",
+      "en": "Lulu",
+      "ja": "ルル"
+    }
+  },
+  {
+    "id": "Lux",
+    "names": {
+      "es": "Lux",
+      "en": "Lux",
+      "ja": "ラックス"
+    }
+  },
+  {
+    "id": "Malphite",
+    "names": {
+      "es": "Malphite",
+      "en": "Malphite",
+      "ja": "マルファイト"
+    }
+  },
+  {
+    "id": "Malzahar",
+    "names": {
+      "es": "Malzahar",
+      "en": "Malzahar",
+      "ja": "マルザハール"
+    }
+  },
+  {
+    "id": "Maokai",
+    "names": {
+      "es": "Maokai",
+      "en": "Maokai",
+      "ja": "マオカイ"
+    }
+  },
+  {
+    "id": "MasterYi",
+    "names": {
+      "es": "Maestro Yi",
+      "en": "Master Yi",
+      "ja": "マスター・イー"
+    }
+  },
+  {
+    "id": "Mel",
+    "names": {
+      "es": "Mel",
+      "en": "Mel",
+      "ja": "メル"
+    }
+  },
+  {
+    "id": "Milio",
+    "names": {
+      "es": "Milio",
+      "en": "Milio",
+      "ja": "ミリオ"
+    }
+  },
+  {
+    "id": "MissFortune",
+    "names": {
+      "es": "Miss Fortune",
+      "en": "Miss Fortune",
+      "ja": "ミス・フォーチュン"
+    }
+  },
+  {
+    "id": "MonkeyKing",
+    "names": {
+      "es": "Wukong",
+      "en": "Wukong",
+      "ja": "ウーコン"
+    }
+  },
+  {
+    "id": "Mordekaiser",
+    "names": {
+      "es": "Mordekaiser",
+      "en": "Mordekaiser",
+      "ja": "モルデカイザー"
+    }
+  },
+  {
+    "id": "Morgana",
+    "names": {
+      "es": "Morgana",
+      "en": "Morgana",
+      "ja": "モルガナ"
+    }
+  },
+  {
+    "id": "Naafiri",
+    "names": {
+      "es": "Naafiri",
+      "en": "Naafiri",
+      "ja": "ナフィーリ"
+    }
+  },
+  {
+    "id": "Nami",
+    "names": {
+      "es": "Nami",
+      "en": "Nami",
+      "ja": "ナミ"
+    }
+  },
+  {
+    "id": "Nasus",
+    "names": {
+      "es": "Nasus",
+      "en": "Nasus",
+      "ja": "ナサス"
+    }
+  },
+  {
+    "id": "Nautilus",
+    "names": {
+      "es": "Nautilus",
+      "en": "Nautilus",
+      "ja": "ノーチラス"
+    }
+  },
+  {
+    "id": "Neeko",
+    "names": {
+      "es": "Neeko",
+      "en": "Neeko",
+      "ja": "ニーコ"
+    }
+  },
+  {
+    "id": "Nidalee",
+    "names": {
+      "es": "Nidalee",
+      "en": "Nidalee",
+      "ja": "ニダリー"
+    }
+  },
+  {
+    "id": "Nilah",
+    "names": {
+      "es": "Nilah",
+      "en": "Nilah",
+      "ja": "ニーラ"
+    }
+  },
+  {
+    "id": "Nocturne",
+    "names": {
+      "es": "Nocturne",
+      "en": "Nocturne",
+      "ja": "ノクターン"
+    }
+  },
+  {
+    "id": "Nunu",
+    "names": {
+      "es": "Nunu y Willump",
+      "en": "Nunu & Willump",
+      "ja": "ヌヌ＆ウィルンプ"
+    }
+  },
+  {
+    "id": "Olaf",
+    "names": {
+      "es": "Olaf",
+      "en": "Olaf",
+      "ja": "オラフ"
+    }
+  },
+  {
+    "id": "Orianna",
+    "names": {
+      "es": "Orianna",
+      "en": "Orianna",
+      "ja": "オリアナ"
+    }
+  },
+  {
+    "id": "Ornn",
+    "names": {
+      "es": "Ornn",
+      "en": "Ornn",
+      "ja": "オーン"
+    }
+  },
+  {
+    "id": "Pantheon",
+    "names": {
+      "es": "Pantheon",
+      "en": "Pantheon",
+      "ja": "パンテオン"
+    }
+  },
+  {
+    "id": "Poppy",
+    "names": {
+      "es": "Poppy",
+      "en": "Poppy",
+      "ja": "ポッピー"
+    }
+  },
+  {
+    "id": "Pyke",
+    "names": {
+      "es": "Pyke",
+      "en": "Pyke",
+      "ja": "パイク"
+    }
+  },
+  {
+    "id": "Qiyana",
+    "names": {
+      "es": "Qiyana",
+      "en": "Qiyana",
+      "ja": "キヤナ"
+    }
+  },
+  {
+    "id": "Quinn",
+    "names": {
+      "es": "Quinn",
+      "en": "Quinn",
+      "ja": "クイン"
+    }
+  },
+  {
+    "id": "Rakan",
+    "names": {
+      "es": "Rakan",
+      "en": "Rakan",
+      "ja": "ラカン"
+    }
+  },
+  {
+    "id": "Rammus",
+    "names": {
+      "es": "Rammus",
+      "en": "Rammus",
+      "ja": "ラムス"
+    }
+  },
+  {
+    "id": "RekSai",
+    "names": {
+      "es": "Rek'Sai",
+      "en": "Rek'Sai",
+      "ja": "レク＝サイ"
+    }
+  },
+  {
+    "id": "Rell",
+    "names": {
+      "es": "Rell",
+      "en": "Rell",
+      "ja": "レル"
+    }
+  },
+  {
+    "id": "Renata",
+    "names": {
+      "es": "Renata Glasc",
+      "en": "Renata Glasc",
+      "ja": "レナータ・グラスク"
+    }
+  },
+  {
+    "id": "Renekton",
+    "names": {
+      "es": "Renekton",
+      "en": "Renekton",
+      "ja": "レネクトン"
+    }
+  },
+  {
+    "id": "Rengar",
+    "names": {
+      "es": "Rengar",
+      "en": "Rengar",
+      "ja": "レンガー"
+    }
+  },
+  {
+    "id": "Riven",
+    "names": {
+      "es": "Riven",
+      "en": "Riven",
+      "ja": "リヴェン"
+    }
+  },
+  {
+    "id": "Rumble",
+    "names": {
+      "es": "Rumble",
+      "en": "Rumble",
+      "ja": "ランブル"
+    }
+  },
+  {
+    "id": "Ryze",
+    "names": {
+      "es": "Ryze",
+      "en": "Ryze",
+      "ja": "ライズ"
+    }
+  },
+  {
+    "id": "Samira",
+    "names": {
+      "es": "Samira",
+      "en": "Samira",
+      "ja": "サミーラ"
+    }
+  },
+  {
+    "id": "Sejuani",
+    "names": {
+      "es": "Sejuani",
+      "en": "Sejuani",
+      "ja": "セジュアニ"
+    }
+  },
+  {
+    "id": "Senna",
+    "names": {
+      "es": "Senna",
+      "en": "Senna",
+      "ja": "セナ"
+    }
+  },
+  {
+    "id": "Seraphine",
+    "names": {
+      "es": "Seraphine",
+      "en": "Seraphine",
+      "ja": "セラフィーン"
+    }
+  },
+  {
+    "id": "Sett",
+    "names": {
+      "es": "Sett",
+      "en": "Sett",
+      "ja": "セト"
+    }
+  },
+  {
+    "id": "Shaco",
+    "names": {
+      "es": "Shaco",
+      "en": "Shaco",
+      "ja": "シャコ"
+    }
+  },
+  {
+    "id": "Shen",
+    "names": {
+      "es": "Shen",
+      "en": "Shen",
+      "ja": "シェン"
+    }
+  },
+  {
+    "id": "Shyvana",
+    "names": {
+      "es": "Shyvana",
+      "en": "Shyvana",
+      "ja": "シヴァーナ"
+    }
+  },
+  {
+    "id": "Singed",
+    "names": {
+      "es": "Singed",
+      "en": "Singed",
+      "ja": "シンジド"
+    }
+  },
+  {
+    "id": "Sion",
+    "names": {
+      "es": "Sion",
+      "en": "Sion",
+      "ja": "サイオン"
+    }
+  },
+  {
+    "id": "Sivir",
+    "names": {
+      "es": "Sivir",
+      "en": "Sivir",
+      "ja": "シヴィア"
+    }
+  },
+  {
+    "id": "Skarner",
+    "names": {
+      "es": "Skarner",
+      "en": "Skarner",
+      "ja": "スカーナー"
+    }
+  },
+  {
+    "id": "Smolder",
+    "names": {
+      "es": "Smolder",
+      "en": "Smolder",
+      "ja": "スモルダー"
+    }
+  },
+  {
+    "id": "Sona",
+    "names": {
+      "es": "Sona",
+      "en": "Sona",
+      "ja": "ソナ"
+    }
+  },
+  {
+    "id": "Soraka",
+    "names": {
+      "es": "Soraka",
+      "en": "Soraka",
+      "ja": "ソラカ"
+    }
+  },
+  {
+    "id": "Swain",
+    "names": {
+      "es": "Swain",
+      "en": "Swain",
+      "ja": "スウェイン"
+    }
+  },
+  {
+    "id": "Sylas",
+    "names": {
+      "es": "Sylas",
+      "en": "Sylas",
+      "ja": "サイラス"
+    }
+  },
+  {
+    "id": "Syndra",
+    "names": {
+      "es": "Syndra",
+      "en": "Syndra",
+      "ja": "シンドラ"
+    }
+  },
+  {
+    "id": "TahmKench",
+    "names": {
+      "es": "Tahm Kench",
+      "en": "Tahm Kench",
+      "ja": "タム・ケンチ"
+    }
+  },
+  {
+    "id": "Taliyah",
+    "names": {
+      "es": "Taliyah",
+      "en": "Taliyah",
+      "ja": "タリヤ"
+    }
+  },
+  {
+    "id": "Talon",
+    "names": {
+      "es": "Talon",
+      "en": "Talon",
+      "ja": "タロン"
+    }
+  },
+  {
+    "id": "Taric",
+    "names": {
+      "es": "Taric",
+      "en": "Taric",
+      "ja": "タリック"
+    }
+  },
+  {
+    "id": "Teemo",
+    "names": {
+      "es": "Teemo",
+      "en": "Teemo",
+      "ja": "ティーモ"
+    }
+  },
+  {
+    "id": "Thresh",
+    "names": {
+      "es": "Thresh",
+      "en": "Thresh",
+      "ja": "スレッシュ"
+    }
+  },
+  {
+    "id": "Tristana",
+    "names": {
+      "es": "Tristana",
+      "en": "Tristana",
+      "ja": "トリスターナ"
+    }
+  },
+  {
+    "id": "Trundle",
+    "names": {
+      "es": "Trundle",
+      "en": "Trundle",
+      "ja": "トランドル"
+    }
+  },
+  {
+    "id": "Tryndamere",
+    "names": {
+      "es": "Tryndamere",
+      "en": "Tryndamere",
+      "ja": "トリンダメア"
+    }
+  },
+  {
+    "id": "TwistedFate",
+    "names": {
+      "es": "Twisted Fate",
+      "en": "Twisted Fate",
+      "ja": "ツイステッド・フェイト"
+    }
+  },
+  {
+    "id": "Twitch",
+    "names": {
+      "es": "Twitch",
+      "en": "Twitch",
+      "ja": "トゥイッチ"
+    }
+  },
+  {
+    "id": "Udyr",
+    "names": {
+      "es": "Udyr",
+      "en": "Udyr",
+      "ja": "ウディア"
+    }
+  },
+  {
+    "id": "Urgot",
+    "names": {
+      "es": "Urgot",
+      "en": "Urgot",
+      "ja": "アーゴット"
+    }
+  },
+  {
+    "id": "Varus",
+    "names": {
+      "es": "Varus",
+      "en": "Varus",
+      "ja": "ヴァルス"
+    }
+  },
+  {
+    "id": "Vayne",
+    "names": {
+      "es": "Vayne",
+      "en": "Vayne",
+      "ja": "ヴェイン"
+    }
+  },
+  {
+    "id": "Veigar",
+    "names": {
+      "es": "Veigar",
+      "en": "Veigar",
+      "ja": "ベイガー"
+    }
+  },
+  {
+    "id": "Velkoz",
+    "names": {
+      "es": "Vel'Koz",
+      "en": "Vel'Koz",
+      "ja": "ヴェル＝コズ"
+    }
+  },
+  {
+    "id": "Vex",
+    "names": {
+      "es": "Vex",
+      "en": "Vex",
+      "ja": "ヴェックス"
+    }
+  },
+  {
+    "id": "Vi",
+    "names": {
+      "es": "Vi",
+      "en": "Vi",
+      "ja": "ヴァイ"
+    }
+  },
+  {
+    "id": "Viego",
+    "names": {
+      "es": "Viego",
+      "en": "Viego",
+      "ja": "ヴィエゴ"
+    }
+  },
+  {
+    "id": "Viktor",
+    "names": {
+      "es": "Viktor",
+      "en": "Viktor",
+      "ja": "ビクター"
+    }
+  },
+  {
+    "id": "Vladimir",
+    "names": {
+      "es": "Vladimir",
+      "en": "Vladimir",
+      "ja": "ブラッドミア"
+    }
+  },
+  {
+    "id": "Volibear",
+    "names": {
+      "es": "Volibear",
+      "en": "Volibear",
+      "ja": "ボリベア"
+    }
+  },
+  {
+    "id": "Warwick",
+    "names": {
+      "es": "Warwick",
+      "en": "Warwick",
+      "ja": "ワーウィック"
+    }
+  },
+  {
+    "id": "Xayah",
+    "names": {
+      "es": "Xayah",
+      "en": "Xayah",
+      "ja": "ザヤ"
+    }
+  },
+  {
+    "id": "Xerath",
+    "names": {
+      "es": "Xerath",
+      "en": "Xerath",
+      "ja": "ゼラス"
+    }
+  },
+  {
+    "id": "XinZhao",
+    "names": {
+      "es": "Xin Zhao",
+      "en": "Xin Zhao",
+      "ja": "シン・ジャオ"
+    }
+  },
+  {
+    "id": "Yasuo",
+    "names": {
+      "es": "Yasuo",
+      "en": "Yasuo",
+      "ja": "ヤスオ"
+    }
+  },
+  {
+    "id": "Yone",
+    "names": {
+      "es": "Yone",
+      "en": "Yone",
+      "ja": "ヨネ"
+    }
+  },
+  {
+    "id": "Yorick",
+    "names": {
+      "es": "Yorick",
+      "en": "Yorick",
+      "ja": "ヨリック"
+    }
+  },
+  {
+    "id": "Yunara",
+    "names": {
+      "es": "Yunara",
+      "en": "Yunara",
+      "ja": "ユナラ"
+    }
+  },
+  {
+    "id": "Yuumi",
+    "names": {
+      "es": "Yuumi",
+      "en": "Yuumi",
+      "ja": "ユーミ"
+    }
+  },
+  {
+    "id": "Zaahen",
+    "names": {
+      "es": "Zaahen",
+      "en": "Zaahen",
+      "ja": "ザーヘン"
+    }
+  },
+  {
+    "id": "Zac",
+    "names": {
+      "es": "Zac",
+      "en": "Zac",
+      "ja": "ザック"
+    }
+  },
+  {
+    "id": "Zed",
+    "names": {
+      "es": "Zed",
+      "en": "Zed",
+      "ja": "ゼド"
+    }
+  },
+  {
+    "id": "Zeri",
+    "names": {
+      "es": "Zeri",
+      "en": "Zeri",
+      "ja": "ゼリ"
+    }
+  },
+  {
+    "id": "Ziggs",
+    "names": {
+      "es": "Ziggs",
+      "en": "Ziggs",
+      "ja": "ジグス"
+    }
+  },
+  {
+    "id": "Zilean",
+    "names": {
+      "es": "Zilean",
+      "en": "Zilean",
+      "ja": "ジリアン"
+    }
+  },
+  {
+    "id": "Zoe",
+    "names": {
+      "es": "Zoe",
+      "en": "Zoe",
+      "ja": "ゾーイ"
+    }
+  },
+  {
+    "id": "Zyra",
+    "names": {
+      "es": "Zyra",
+      "en": "Zyra",
+      "ja": "ザイラ"
+    }
+  }
+]

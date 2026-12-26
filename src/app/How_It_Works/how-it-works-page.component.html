@@ -1,0 +1,181 @@
+@let oTexts = svLanguage.cpTexts().howItWorks;
+<div class="page">
+  <h1 class="on-background">{{ svLanguage.cpTexts().pageTitles.howItWorks }}</h1>
+  <p class="on-background intro">
+    {{ cpIsUsingOwnMatches() ? oTexts.intro(cpFiltersText()) : oTexts.introSample }}
+  </p>
+  <div class="control-row on-background">
+    @if (svMatches.cpActivePlayerMatches().length > 0) {
+      <app-match-filter-bar />
+    }
+    <label class="field">
+      {{ oTexts.exampleMetric }}
+      <select (change)="changeMetric($event)">
+        @for (oMetric of aMetrics; track oMetric.id) {
+          <option [value]="oMetric.id" [selected]="oMetric.id === sgMetricId()">
+            {{ svLabels.getMetricName(oMetric) }}
+          </option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <section class="panel" aria-labelledby="selection-title">
+    <h2 id="selection-title">{{ oTexts.selectionTitle }}</h2>
+    <p>{{ oTexts.selectionHelp }}</p>
+    <ul class="bars">
+      @for (oRow of cpSelectionRows(); track $index) {
+        <li>
+          <span>{{ oRow.name }}</span>
+          <span class="track"><span class="bar" [style.width.%]="oRow.widthPercent"></span></span>
+          <strong>{{ oRow.count }}</strong>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="one-match-title">
+    <h2 id="one-match-title">{{ oTexts.oneMatchTitle }}</h2>
+    <p>{{ oTexts.oneMatchHelp }}</p>
+    <div class="formula">
+      <app-champion-portrait
+        [championName]="cpNewestMatch().championName"
+        [ring]="cpNewestMatch().isWin ? 'win' : 'loss'"
+      />
+      <p>
+        <span class="text-soft">{{
+          svLabels.joinDetails([
+            svLabels.describeResultWithChampion(cpNewestMatch()),
+            svLabels.formatDate(cpNewestMatch().startedAtMs),
+          ])
+        }}</span>
+        <span
+          >{{ cpNewestDivision().division }} = <strong>{{ cpNewestDivision().value }}</strong></span
+        >
+      </p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="average-title">
+    <h2 id="average-title">{{ oTexts.averageTitle }}</h2>
+    <p>{{ oTexts.averageHelp }}</p>
+    <div class="formula">
+      <p>
+        <span class="text-soft">{{
+          oTexts.describeAverage(cpWindows().recentMatches.length)
+        }}</span>
+        <span
+          >{{ cpRecentDivision().division }} = <strong>{{ cpRecentDivision().value }}</strong></span
+        >
+        @if (cpSimpleAverageSentence(); as tSentence) {
+          <span class="text-soft">{{ tSentence }}</span>
+        }
+      </p>
+    </div>
+    <p class="text-soft">{{ oTexts.averageChart }}</p>
+    <ul class="bars match-bars" [style.--average-left.%]="cpRecentBars().averageLeft">
+      @for (oRow of cpRecentBars().rows; track oRow.match.matchId) {
+        <li>
+          <span class="match-name">
+            <app-champion-portrait
+              [championName]="oRow.match.championName"
+              [ring]="oRow.match.isWin ? 'win' : 'loss'"
+            />
+            <span class="text-soft">{{ oRow.division }}</span>
+          </span>
+          <span class="track"><span class="bar" [style.width.%]="oRow.widthPercent"></span></span>
+          <strong>{{ oRow.value }}</strong>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="range-title">
+    <h2 id="range-title">{{ oTexts.rangeTitle }}</h2>
+    <p>{{ cpRange().sentence }}</p>
+    <div class="dot-plot" role="img" [attr.aria-label]="cpRange().sentence">
+      <span
+        class="zone"
+        [style.left.%]="cpRange().zoneLeft"
+        [style.width.%]="cpRange().zoneWidth"
+      ></span>
+      <span class="average" [style.left.%]="cpRange().averageLeft"></span>
+      @for (oDot of cpRange().dots; track oDot.matchId) {
+        <span
+          class="dot"
+          [class.win]="oDot.isWin"
+          [style.left.%]="oDot.left"
+          [style.top.%]="oDot.top"
+          [title]="oDot.description"
+        ></span>
+      }
+    </div>
+    <div class="dot-axis text-soft">
+      <span>{{ cpRange().lowestText }}</span>
+      <span>{{ cpRange().highestText }}</span>
+      <strong [style.left.%]="cpRange().averageLeft">{{ cpRange().averageText }}</strong>
+    </div>
+    <p class="dot-legend text-soft">
+      <span><i class="dot win"></i>{{ svLanguage.cpTexts().common.win }}</span>
+      <span><i class="dot"></i>{{ svLanguage.cpTexts().common.loss }}</span>
+    </p>
+  </section>
+
+  <section class="panel" aria-labelledby="luck-title">
+    <h2 id="luck-title">{{ oTexts.luckTitle }}</h2>
+    <p>{{ cpLuckTexts().shuffles }}</p>
+    <p class="text-soft">{{ oTexts.luckChart }}</p>
+    <app-shuffle-chart [trend]="cpTrend()" [shuffles]="cpShuffles()" />
+    <p>
+      <strong>{{ cpLuckTexts().conclusion }}</strong> {{ cpLuckTexts().verdict }}
+    </p>
+    <p class="text-soft">{{ oTexts.luckLimit }}</p>
+  </section>
+
+  <section class="panel" aria-labelledby="progress-title">
+    <h2 id="progress-title">{{ oTexts.progressTitle }}</h2>
+    <p>{{ oTexts.describeProgress(cpWindows().recentMatches.length) }}</p>
+    <app-metric-history-chart
+      [trend]="cpTrend()"
+      [matches]="cpValidMatches()"
+      [windows]="cpWindows()"
+    />
+  </section>
+
+  <section class="panel" aria-labelledby="precision-title">
+    <h2 id="precision-title">{{ oTexts.precisionTitle }}</h2>
+    <p>{{ oTexts.precisionHelp }}</p>
+    <ul class="bars">
+      @for (oRow of cpPrecisionRows(); track oRow.name) {
+        <li>
+          <span>{{ oRow.name }}</span>
+          <span class="track"><span class="bar" [style.width.%]="oRow.widthPercent"></span></span>
+          <strong>{{ oRow.text }}</strong>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="advice-title">
+    <h2 id="advice-title">{{ oTexts.adviceTitle }}</h2>
+    @if (cpIsUsingOwnMatches()) {
+      <h3>{{ oTexts.adviceNow }}</h3>
+      <ul class="advice">
+        @for (tSuggestion of cpSuggestions(); track tSuggestion) {
+          <li>{{ tSuggestion }}</li>
+        } @empty {
+          <li>{{ oTexts.adviceNothing }}</li>
+        }
+      </ul>
+      <h3>{{ oTexts.adviceAlways }}</h3>
+    }
+    <ul class="advice">
+      @for (tAdvice of cpGeneralAdvice(); track tAdvice) {
+        <li>{{ tAdvice }}</li>
+      }
+    </ul>
+    <a class="button button-quiet settings-link" routerLink="/settings">{{
+      svLanguage.cpTexts().pageTitles.settings
+    }}</a>
+  </section>
+</div>

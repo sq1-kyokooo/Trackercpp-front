@@ -1,0 +1,28 @@
+:host {
+  --portrait-size: 88px;
+  display: grid;
+  gap: 16px;
+  overflow: hidden;
+}
+.wall-row {
+  display: flex;
+  width: max-content;
+  animation: slide 70s linear infinite;
+}
+.wall-row:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 90s;
+}
+app-champion-portrait {
+  margin-right: 16px;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 760px) {
+  :host {
+    --portrait-size: 60px;
+  }
+}

@@ -1,0 +1,28 @@
+.settings-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  align-items: end;
+  gap: 20px;
+}
+.settings-list p {
+  grid-column: 1 / -1;
+}
+.update-interval {
+  display: grid;
+  gap: 12px;
+}
+.update-interval .field {
+  width: min(100%, 260px);
+}
+.update-interval p {
+  max-width: 70ch;
+}
+.data-actions {
+  display: grid;
+  gap: 12px;
+}
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,11 @@
+@import '@fontsource/rajdhani/600.css';
+@import '@fontsource/zen-kaku-gothic-new/500.css';
+
+[data-font='tech'] {
+  --font-app: 'Rajdhani', 'Zen Kaku Gothic New', sans-serif;
+  --font-scale: 1.09;
+}
+[data-font='tech']:lang(ja) {
+  --font-app: 'Zen Kaku Gothic New', sans-serif;
+  --font-scale: 1;
+}

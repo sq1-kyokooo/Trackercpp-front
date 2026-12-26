@@ -1,0 +1,97 @@
+.welcome {
+  display: grid;
+  align-items: center;
+  min-height: min(620px, 75vh);
+}
+.welcome app-champion-moving-wall {
+  position: absolute;
+  inset: -40px -10%;
+  align-content: center;
+  transform: rotate(-6deg);
+  mask-image: linear-gradient(to right, transparent 32%, #000 80%);
+}
+.welcome-text {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  max-width: 620px;
+}
+.welcome h1 {
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
+  line-height: 1.05;
+}
+.welcome app-player-search-form {
+  width: 100%;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.interpretation {
+  display: grid;
+  gap: 24px;
+}
+.interpretation h1 {
+  max-width: 480px; /* Not in ch: a wider font would reach the champion */
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
+  line-height: 1.05;
+  animation: text-enters 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.interpretation p {
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  animation: text-enters 600ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.recent-champions {
+  --portrait-size: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+.recent-champions li {
+  animation: portrait-pops 450ms cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+  animation-delay: calc(250ms + var(--portrait-order) * 80ms);
+}
+.recent-champions a {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.recent-champions app-champion-portrait {
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.5);
+}
+.recent-champions a:hover app-champion-portrait {
+  transform: translateY(-6px) scale(1.08);
+}
+.progress-summary {
+  max-width: 70ch;
+  margin-top: 8px;
+}
+@keyframes text-enters {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes portrait-pops {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@media (max-width: 760px) {
+  .recent-champions {
+    --portrait-size: 50px;
+    gap: 12px;
+  }
+  .welcome app-champion-moving-wall {
+    mask-image: none;
+    opacity: 0.22;
+  }
+}

@@ -1,0 +1,11 @@
+@import '@fontsource/vt323/400.css';
+@import '@fontsource/dotgothic16/400.css';
+
+[data-font='pixel'] {
+  --font-app: 'VT323', 'DotGothic16', sans-serif;
+  --font-scale: 1.19;
+}
+[data-font='pixel']:lang(ja) {
+  --font-app: 'DotGothic16', sans-serif;
+  --font-scale: 1;
+}

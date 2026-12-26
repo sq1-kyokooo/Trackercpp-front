@@ -1,0 +1,11 @@
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/zen-maru-gothic/500.css';
+
+[data-font='rounded'] {
+  --font-app: 'Fredoka', 'Zen Maru Gothic', sans-serif;
+  --font-scale: 1;
+}
+[data-font='rounded']:lang(ja) {
+  --font-app: 'Zen Maru Gothic', sans-serif;
+  --font-scale: 1;
+}

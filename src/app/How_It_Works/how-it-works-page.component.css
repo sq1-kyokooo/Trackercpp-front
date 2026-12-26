@@ -1,0 +1,170 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.panel > p,
+.advice,
+.intro {
+  max-width: 75ch;
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+h3 {
+  font-size: 1.0625rem;
+}
+.bars {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) 3fr 64px;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+}
+.bars strong {
+  text-align: right;
+}
+.track {
+  position: relative;
+  align-self: stretch;
+}
+.bar {
+  position: absolute;
+  top: calc(50% - 9px);
+  left: 0;
+  height: 18px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-control-line);
+}
+.match-bars {
+  --portrait-size: 32px;
+}
+.match-bars li {
+  grid-template-columns: minmax(200px, 2fr) 3fr 64px;
+}
+.match-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+/* The average, over every bar. The rows touch, so it reads as one line. */
+.match-bars .track::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--average-left);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-text);
+}
+.formula {
+  --portrait-size: 56px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--color-surface-soft);
+}
+.formula p {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.formula strong {
+  font-size: 1.375rem;
+}
+.dot-plot {
+  position: relative;
+  height: 120px;
+  border-bottom: 1px solid var(--color-control-line);
+}
+.zone {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--color-line);
+  opacity: 0.7;
+}
+.average {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-text);
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-worse);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.dot.win {
+  border-color: var(--color-better);
+  background: var(--color-better);
+}
+.dot-plot .dot {
+  position: absolute;
+  margin: -6px 0 0 -6px;
+  outline: 2px solid var(--color-surface);
+}
+/* A larger area to point at than the dot itself. */
+.dot-plot .dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.dot-axis {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: -8px;
+  font-variant-numeric: tabular-nums;
+}
+.dot-axis strong {
+  position: absolute;
+  color: var(--color-text);
+  transform: translateX(-50%);
+}
+.dot-legend {
+  display: flex;
+  gap: 4px 20px;
+}
+.dot-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.advice {
+  display: grid;
+  gap: 10px;
+}
+.advice li {
+  padding-left: 14px;
+  border-left: 3px solid var(--color-control-line);
+}
+.settings-link {
+  justify-self: start;
+}
+@media (max-width: 760px) {
+  .bars li,
+  .match-bars li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding-top: 10px;
+  }
+  .track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 26px;
+  }
+  .match-bars .track::after {
+    inset-block: 0;
+  }
+}

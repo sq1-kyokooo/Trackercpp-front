@@ -1,0 +1,49 @@
+@let oTexts = svLanguage.cpTexts();
+<div class="page">
+  <h1 class="on-background">{{ oTexts.pageTitles.players }}</h1>
+  <section class="panel">
+    <app-player-search-form />
+  </section>
+
+  @if (svPlayers.sgSavedPlayers().length > 0) {
+    <section class="panel" aria-labelledby="saved-players-title">
+      <h2 id="saved-players-title">{{ oTexts.savedPlayers.savedHere }}</h2>
+      <ul>
+        @for (oPlayer of svPlayers.sgSavedPlayers(); track oPlayer.puuid) {
+          <li>
+            <app-champion-portrait [championName]="findFavoriteChampion(oPlayer.puuid)" />
+            <div class="player-name">
+              <strong>{{ svLabels.getPlayerName(oPlayer) }}</strong>
+              <span class="text-soft">{{
+                oTexts.savedPlayers.countSavedMatches(countMatches(oPlayer.puuid))
+              }}</span>
+            </div>
+            @if (oPlayer.puuid === svPlayers.cpActivePlayer()?.puuid) {
+              <span class="active-mark">{{ oTexts.savedPlayers.active }}</span>
+            } @else {
+              <button
+                type="button"
+                class="button button-quiet"
+                (click)="svPlayers.makePlayerActive(oPlayer.puuid)"
+              >
+                {{ oTexts.savedPlayers.use }}
+              </button>
+            }
+            <app-confirm-button
+              [label]="oTexts.savedPlayers.remove"
+              [confirmLabel]="oTexts.savedPlayers.confirmRemove"
+              (confirmed)="svMatches.deletePlayerAndMatches(oPlayer.puuid)"
+            />
+          </li>
+        }
+      </ul>
+    </section>
+  } @else {
+    <p class="on-background">
+      {{ oTexts.savedPlayers.nobodySaved }}
+      <button type="button" class="button button-quiet" (click)="svSampleData.loadSamplePlayer()">
+        {{ oTexts.common.trySampleData }}
+      </button>
+    </p>
+  }
+</div>

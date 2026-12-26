@@ -1,0 +1,170 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 8px 0 12px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-worse);
+  border-radius: 50%;
+}
+.dot.win {
+  border-color: var(--color-better);
+  background: var(--color-better);
+}
+.dash {
+  width: 20px;
+  border-top: 2px dashed var(--color-text-soft);
+}
+.line {
+  width: 20px;
+  border-top: 3px solid var(--color-text);
+}
+.range {
+  width: 20px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+.chart-frame {
+  position: relative;
+}
+svg {
+  display: block;
+  touch-action: pan-y;
+}
+.recent-area {
+  fill: var(--color-surface-soft);
+}
+.grid-line {
+  stroke: var(--color-line);
+}
+.soft-text {
+  fill: var(--color-text-soft);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.baseline {
+  stroke: var(--color-text-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.crosshair {
+  stroke: var(--color-control-line);
+}
+.middle-half {
+  fill: var(--color-line);
+  opacity: 0.7;
+}
+.average-line {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.point-ring {
+  fill: var(--color-surface);
+}
+.point {
+  fill: var(--color-surface);
+  stroke: var(--color-worse);
+  stroke-width: 2;
+}
+.point.win {
+  fill: var(--color-better);
+  stroke: var(--color-better);
+}
+.tooltip {
+  position: absolute;
+  top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 236px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  line-height: 1.35;
+  pointer-events: none;
+}
+.tooltip strong {
+  font-size: 1.25rem;
+}
+details {
+  margin-top: 12px;
+}
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.table-frame {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+}
+th {
+}
+th:nth-last-child(-n + 2),
+td:nth-last-child(-n + 2) {
+  text-align: right;
+}
+
+.tooltip div {
+  display: grid;
+}
+.average-line {
+  stroke-dasharray: 1;
+  animation: line-draws 1100ms 250ms ease-in-out backwards;
+}
+.point,
+.point-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.point,
+.point-ring {
+  animation: point-pops 320ms cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards;
+  animation-delay: calc(300ms + var(--point-order) * 1200ms);
+}
+.is-drawn .average-line {
+  stroke-dasharray: none;
+  transition: d 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.is-drawn .point,
+.is-drawn .point-ring {
+  transition:
+    cy 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    r 140ms;
+}
+@keyframes line-draws {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes point-pops {
+  from {
+    transform: scale(0);
+  }
+}

@@ -1,0 +1,89 @@
+/* The space around the arrow makes it easy to touch. */
+.back {
+  justify-self: start;
+  padding: 12px 20px 12px 0;
+}
+.back svg {
+  display: block;
+  width: 24px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms;
+}
+.back:hover svg {
+  transform: translateX(-3px);
+}
+.detail-columns {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: start;
+  gap: 24px;
+}
+.panel {
+  display: grid;
+  gap: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 10px 0 10px 12px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: right;
+}
+th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+th {
+}
+thead th {
+  color: var(--color-text-soft);
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+dl div:last-child {
+  border-bottom: 0;
+}
+dd {
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .detail-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.match-heading {
+  --portrait-size: 96px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.match-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+/* On its own row, below the portrait and the result. */
+.match-heading app-champion-quote {
+  flex-basis: 100%;
+}
+@media (max-width: 760px) {
+  .match-heading {
+    --portrait-size: 72px;
+    gap: 14px;
+  }
+}

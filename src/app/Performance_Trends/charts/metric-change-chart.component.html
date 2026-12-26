@@ -1,0 +1,46 @@
+@let oTexts = svLanguage.cpTexts();
+<div class="row header text-soft" aria-hidden="true">
+  <span>{{ oTexts.charts.metric }}</span>
+  <span class="number">{{ oTexts.charts.before }}</span>
+  <span class="number">{{ oTexts.charts.now }}</span>
+  <span class="direction"
+    ><span>{{ oTexts.charts.worse }}</span
+    ><span>{{ oTexts.charts.better }}</span></span
+  >
+  <span class="number">{{ oTexts.charts.change }}</span>
+</div>
+@for (oRow of cpRows(); track oRow.metricId) {
+  <button
+    type="button"
+    class="row"
+    [style.--row-order]="$index"
+    [attr.aria-pressed]="oRow.metricId === sgSelectedMetricId()"
+    (click)="evMetricSelected.emit(oRow.metricId)"
+  >
+    <span class="name">{{ oRow.name }}</span>
+    <span class="number"
+      ><span class="visually-hidden">{{ oTexts.charts.before }}&ngsp;</span
+      >{{ oRow.baselineText }}</span
+    >
+    <span class="number now"
+      ><span class="visually-hidden">{{ oTexts.charts.now }}&ngsp;</span>{{ oRow.recentText }}</span
+    >
+    <span class="track">
+      <span class="usual-zone" [style.width.%]="oRow.usualWidthPercent"></span>
+      <span
+        class="bar"
+        [class]="oRow.verdict"
+        [class.grows-right]="oRow.isImprovement"
+        [style.width.%]="oRow.barWidthPercent"
+      ></span>
+    </span>
+    <span class="change">
+      <strong>{{ oRow.changeText }}</strong>
+      <span class="text-soft">{{ oRow.verdictText }}</span>
+    </span>
+  </button>
+}
+<p class="text-soft hint">
+  <i class="usual-sample"></i>
+  {{ oTexts.charts.changeHelp }}
+</p>

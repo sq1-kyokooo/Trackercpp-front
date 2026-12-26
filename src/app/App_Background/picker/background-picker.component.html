@@ -1,0 +1,114 @@
+@let oTexts = svLanguage.cpTexts();
+<div class="picker-header">
+  <div>
+    <h2 id="background-title">{{ oTexts.background.title }}</h2>
+    <p class="text-soft">
+      {{ cpSelectedBackground()?.names?.[svLanguage.cpLanguage()] ?? oTexts.background.help }}
+    </p>
+  </div>
+  @if (cpSelectedImageName() !== null || cpSelectedColor() !== null || sgUploadedUrl() !== null) {
+    <button type="button" class="button button-quiet" (click)="removeBackground()">
+      {{ oTexts.background.remove }}
+    </button>
+  }
+</div>
+
+<h3>{{ oTexts.background.solidColor }}</h3>
+<ul class="color-list">
+  @for (oColor of aSolidColors; track oColor.value) {
+    <li>
+      <button
+        type="button"
+        class="color-swatch"
+        [style.background-color]="oColor.value"
+        [title]="oColor.names[svLanguage.cpLanguage()]"
+        [attr.aria-label]="oColor.names[svLanguage.cpLanguage()]"
+        [attr.aria-pressed]="oColor.value === cpSelectedColor()"
+        (click)="chooseColor(oColor.value)"
+      ></button>
+    </li>
+  }
+  <li>
+    <label class="custom-color" [class.is-selected]="cpHasCustomColor()">
+      <input
+        type="color"
+        [value]="cpSelectedColor() ?? '#1b3a5c'"
+        (input)="chooseColor(elColor.value)"
+        #elColor
+      />
+      {{ oTexts.background.customColor }}
+    </label>
+  </li>
+</ul>
+
+<h3>{{ oTexts.background.ownImage }}</h3>
+<div class="result-row">
+  @if (sgUploadedUrl(); as tUploadedUrl) {
+    <img class="uploaded-image" [src]="tUploadedUrl" alt="" />
+  }
+  <app-image-file-button
+    [label]="sgUploadedUrl() ? oTexts.background.changeImage : oTexts.background.uploadImage"
+    (fileChosen)="useImageFile($event)"
+  />
+</div>
+@if (sgUploadProblem(); as describeProblem) {
+  <p role="alert">{{ describeProblem(oTexts) }}</p>
+}
+
+<h3>{{ oTexts.background.championImage }}</h3>
+@if (sgHasCatalogFailed()) {
+  <p role="alert">{{ oTexts.background.catalogFailed }}</p>
+} @else {
+  <label class="field search-field">
+    {{ oTexts.background.search }}
+    <input
+      type="search"
+      autocomplete="off"
+      [placeholder]="oTexts.background.searchPlaceholder"
+      [value]="sgTypedText()"
+      (input)="sgTypedText.set(elSearch.value)"
+      #elSearch
+    />
+  </label>
+
+  @if (!cpIsSearching() && sgChosenChampionId() === null) {
+    <ul class="champion-grid">
+      @for (oChampion of cpChampions(); track oChampion.id) {
+        <li>
+          <button type="button" (click)="sgChosenChampionId.set(oChampion.id)">
+            <app-champion-portrait [championName]="oChampion.id" />
+            <span>{{ oChampion.name }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="result-row">
+      @if (!cpIsSearching()) {
+        <button type="button" class="button button-quiet" (click)="sgChosenChampionId.set(null)">
+          {{ oTexts.background.allChampions }}
+        </button>
+      }
+      <p role="status">{{ oTexts.background.describeCount(cpFoundBackgrounds().length) }}</p>
+    </div>
+    <ul class="background-grid">
+      @for (oBackground of cpVisibleBackgrounds(); track oBackground.imageName) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-pressed]="oBackground.imageName === cpSelectedImageName()"
+            (click)="chooseImage(oBackground.imageName)"
+          >
+            <img [src]="buildThumbnailUrl(oBackground)" alt="" loading="lazy" />
+            <span>{{ oBackground.names[svLanguage.cpLanguage()] }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+    @if (cpHiddenCount() > 0) {
+      <button type="button" class="button button-quiet" (click)="showMoreBackgrounds()">
+        {{ oTexts.history.showMore(cpHiddenCount()) }}
+      </button>
+    }
+  }
+}

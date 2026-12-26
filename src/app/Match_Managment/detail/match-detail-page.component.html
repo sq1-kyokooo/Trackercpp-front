@@ -1,0 +1,72 @@
+@let oTexts = svLanguage.cpTexts();
+<div class="page">
+  <a
+    class="on-background back"
+    routerLink="/matches"
+    [attr.aria-label]="oTexts.detail.back"
+    [title]="oTexts.detail.back"
+  >
+    <!-- Drawn, because not every font of the app has an arrow. -->
+    <svg viewBox="2.5 3.5 20 17" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" /></svg>
+  </a>
+  @if (cpMatch(); as oMatch) {
+    <header class="art-banner" [class]="cpPortraitRing()">
+      <app-champion-splash-art [championName]="oMatch.championName" />
+      <div class="art-banner-text match-heading">
+        <app-champion-portrait
+          [championName]="oMatch.championName"
+          [ring]="cpPortraitRing()"
+          [style.view-transition-name]="'portrait-' + oMatch.matchId"
+        />
+        <div>
+          <h1>{{ svLabels.describeResultWithChampion(oMatch) }}</h1>
+          <p>{{ cpSubtitle() }}</p>
+        </div>
+        <app-champion-quote [championName]="oMatch.championName" />
+      </div>
+    </header>
+    <div class="detail-columns">
+      <section class="panel" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">{{ oTexts.detail.comparison }}</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ oTexts.detail.metric }}</th>
+              <th scope="col">{{ oTexts.detail.thisMatch }}</th>
+              <th scope="col">{{ oTexts.detail.yourAverage }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (oComparison of cpMetricComparisons(); track oComparison.name) {
+              <tr>
+                <th scope="row">{{ oComparison.name }}</th>
+                <td>
+                  <strong>{{ oComparison.matchValue }}</strong>
+                </td>
+                <td>{{ oComparison.usualValue }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <p class="text-soft">
+          {{ oTexts.detail.describeComparedCount(cpComparableCount()) }}
+        </p>
+      </section>
+      <section class="panel" aria-labelledby="totals-title">
+        <h2 id="totals-title">{{ oTexts.detail.totals }}</h2>
+        <dl>
+          @for (oTotal of cpMatchTotals(); track oTotal.name) {
+            <div>
+              <dt>{{ oTotal.name }}</dt>
+              <dd>{{ oTotal.value }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+    </div>
+  } @else {
+    <section class="panel">
+      <p>{{ oTexts.detail.notFound }}</p>
+    </section>
+  }
+</div>

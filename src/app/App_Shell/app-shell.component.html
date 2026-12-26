@@ -1,0 +1,49 @@
+@let oTexts = svLanguage.cpTexts();
+<app-background />
+<header class="top-bar">
+  <a class="brand" routerLink="/trends" aria-label="Lol Traker">
+    <img src="logo.svg" alt="" width="50" height="64" />ol Traker
+  </a>
+  <nav [attr.aria-label]="oTexts.shell.sections">
+    @for (tSection of aSections; track tSection) {
+      <a [routerLink]="'/' + tSection" routerLinkActive="is-current" ariaCurrentWhenActive="page">{{
+        oTexts.pageTitles[tSection]
+      }}</a>
+    }
+  </nav>
+  <app-language-picker />
+  @if (svPlayers.sgSavedPlayers().length > 0) {
+    <label class="player-picker">
+      <span class="visually-hidden">{{ oTexts.shell.activePlayer }}</span>
+      <select (change)="changeActivePlayer($event)">
+        @for (oPlayer of svPlayers.sgSavedPlayers(); track oPlayer.puuid) {
+          <option
+            [value]="oPlayer.puuid"
+            [selected]="oPlayer.puuid === svPlayers.cpActivePlayer()?.puuid"
+          >
+            {{ svLabels.getPlayerName(oPlayer) }}
+          </option>
+        }
+      </select>
+    </label>
+  }
+</header>
+
+@if (cpIsShowingSample()) {
+  <p class="notice">
+    {{ oTexts.shell.sampleNoticeStart }}
+    <a routerLink="/players">{{ oTexts.shell.sampleNoticeLink }}</a>
+    {{ oTexts.shell.sampleNoticeEnd }}
+  </p>
+}
+@if (sgStorageError(); as describeStorageError) {
+  <p class="notice" role="alert">{{ describeStorageError(oTexts) }}</p>
+}
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>
+  <p class="text-soft">{{ oTexts.shell.legalNote }}</p>
+</footer>

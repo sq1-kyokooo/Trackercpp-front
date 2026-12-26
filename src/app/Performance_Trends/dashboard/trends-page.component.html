@@ -1,0 +1,96 @@
+@let oTexts = svLanguage.cpTexts();
+@if (!svPlayers.cpActivePlayer()) {
+  <section class="art-banner welcome">
+    <app-champion-moving-wall />
+    <div class="art-banner-text welcome-text">
+      <h1>{{ oTexts.trends.welcomeTitle }}</h1>
+      <p>{{ oTexts.trends.welcomeHelp }}</p>
+      <app-player-search-form />
+      <button type="button" class="button button-quiet" (click)="svSampleData.loadSamplePlayer()">
+        {{ oTexts.common.trySampleData }}
+      </button>
+    </div>
+  </section>
+} @else if (svMatches.cpActivePlayerMatches().length === 0) {
+  <div class="page panel">
+    <h1>{{ oTexts.trends.noMatchesTitle }}</h1>
+    <p>{{ oTexts.trends.noMatchesHelp }}</p>
+    <app-update-matches-button />
+  </div>
+} @else {
+  <div class="page">
+    <div class="control-row on-background">
+      <app-match-filter-bar />
+      <app-update-matches-button />
+    </div>
+
+    @if (cpMissingMatchCount() > 0) {
+      <section class="panel">
+        <h1>{{ oTexts.trends.tooFewTitle }}</h1>
+        <p>
+          {{ oTexts.trends.describeMissing(cpMissingMatchCount()) }}
+        </p>
+      </section>
+    } @else {
+      <section class="art-banner" [class]="cpBannerTint()">
+        <app-champion-splash-art [championName]="cpFeaturedChampion()" />
+        <div class="art-banner-text interpretation">
+          <div aria-live="polite">
+            @for (tHeadline of [cpInterpretation().headline]; track tHeadline) {
+              <h1>{{ tHeadline }}</h1>
+            }
+            @for (tDetail of cpInterpretation().details; track tDetail) {
+              <p>{{ tDetail }}</p>
+            }
+          </div>
+          <ul class="recent-champions" [attr.aria-label]="oTexts.trends.recentMatchesLabel">
+            @for (oMatch of cpWindows().recentMatches; track oMatch.matchId) {
+              <li [style.--portrait-order]="$index">
+                <a
+                  [routerLink]="['/matches', oMatch.matchId]"
+                  [attr.aria-label]="svLabels.describeResultWithChampion(oMatch)"
+                >
+                  <app-champion-portrait
+                    [championName]="oMatch.championName"
+                    [ring]="oMatch.isWin ? 'win' : 'loss'"
+                  />
+                  <span>{{ svLabels.describeResult(oMatch) }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="change-title">
+        <h2 id="change-title">
+          {{
+            oTexts.trends.compareWindows(
+              cpWindows().recentMatches.length,
+              cpWindows().baselineMatches.length
+            )
+          }}
+        </h2>
+        <app-metric-change-chart
+          [trends]="cpTrends()"
+          [selectedMetricId]="sgSelectedMetricId()"
+          (metricSelected)="sgSelectedMetricId.set($event)"
+        />
+      </section>
+
+      <section class="panel" aria-labelledby="history-title">
+        <h2 id="history-title">
+          {{
+            oTexts.trends.describeProgressTitle(svLabels.getMetricName(cpSelectedTrend().metric))
+          }}
+        </h2>
+        <p class="progress-summary">{{ cpProgressSentence() }}</p>
+        <app-metric-history-chart
+          [trend]="cpSelectedTrend()"
+          [matches]="svFilters.cpFilteredMatchesWithoutRemakes()"
+          [windows]="cpWindows()"
+        />
+      </section>
+    }
+  </div>
+}
